@@ -152,6 +152,7 @@ int fluxer_connect(FluxerClient *client) {
                 if (payload) {
                     cJSON *event_type = cJSON_GetObjectItemCaseSensitive(payload, "t");
 
+		    // The library currently only responds to MESSAGE_CREATE events, which are then forwarded to client->on_message_create
                     if (cJSON_IsString(event_type) && strcmp(event_type->valuestring, "MESSAGE_CREATE") == 0) {
                         cJSON *data = cJSON_GetObjectItemCaseSensitive(payload, "d");
                         cJSON *ch_id = cJSON_GetObjectItemCaseSensitive(data, "channel_id");
